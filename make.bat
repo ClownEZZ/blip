@@ -1,1 +1,1 @@
-gcc -o out/blip src/blip.c src/util.c
+gcc -o out/blip src/main.c src/util.c

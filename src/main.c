@@ -40,6 +40,8 @@ void init(void)
 #define LIM 100
   char tmp[LIM];
 
+  srand(time(NULL));
+
   puts("length of the generated string");
   getline(tmp, LIM);
   putchar('\n');

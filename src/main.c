@@ -8,6 +8,7 @@
 #include <time.h>
 #include <windows.h>
 
+#include "main.h"
 #include "util.h"
 
 #define noreturn _Noreturn void

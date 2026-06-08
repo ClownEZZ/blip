@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <ctype.h>
+#include "main.h"
 
 int getline(char *line, int lim)
 {
@@ -11,4 +13,31 @@ int getline(char *line, int lim)
   line[i] = '\0';
 
   return i;
+}
+
+int parser(FILE *stream, char *name, int nlim, char *val, int vlim)
+{
+  int i, c, res;
+
+  res = OK;
+  i = 0;
+  while ((c = getc(stream)) != EOF && c != '=') {
+    if (i < nlim - 1)
+      name[i++] = c;
+    else
+      res = ERR;
+  }
+  name[i] = '\0';
+  i = 0;
+  while ((c = getc(stream)) != EOF && !isspace(c)) {
+    if (i < vlim - 1)
+      val[i++] = c;
+    else
+      res = ERR;
+  }
+  val[i] = '\0';
+
+  if (c == EOF && res != ERR)
+    return EOF;
+  return res;
 }

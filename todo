@@ -1,0 +1,9 @@
+* add timer
+* add colors?
+* rewrite main
+* error counter
+* no-hint mode:
+  letters entered by the user
+  are replaced by the '_' symbol
+* add blip.conf
+* add blip.log

@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <string.h>
+#include <windows.h>
 
 #include "util.h"
 
@@ -105,24 +105,31 @@ void processing(void)
   }
   log[i] = '\0';
 
-  if (ok)
-    puts("OK");
-  else
+  if (!ok)
     puts(log);
 }
 
 int main(void)
 {
+  ULONGLONG beg, end;
+  double intime;
+  size_t i;
+
   init();
 
   goto end_proc;
   do {
+    end = GetTickCount64();
+    intime = (double) (end - beg) / 1000.0f;
     processing();
+    printf("time:\t%.3f\n", intime);
+    printf("cpm:\t%.3f\n", i * 60 / intime);
 end_proc:
 
     gentar();
     printf("%s\n", tar);
-  } while (getline(line, size) > 0);
+    beg = GetTickCount64();
+  } while ((i = getline(line, size)) > 0);
 
   term(0);
 }

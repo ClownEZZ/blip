@@ -13,31 +13,31 @@
 
 static noreturn term(int num)
 {
-  free(line);
-  free(tar);
+  free(t_line);
+  free(t_tar);
   exit(num);
 }
 
 int main(void)
 {
-#define LIM 100
-  char tmp[LIM];
+#define MAXLINE 100
+  char line[MAXLINE];
   int mode;
 
   srand(time(NULL));
 
   puts("length of the generated string");
-  getline(tmp, LIM);
+  getline(line, MAXLINE);
   putchar('\n');
 
-  size = atoi(tmp);
-  if (size < 1 || size > 1000)
-    size = 100;
-  size++; /* for '\0' */
+  t_size = atoi(line);
+  if (t_size < 1 || t_size > 1000)
+    t_size = 100;
+  t_size++; /* for '\0' */
 
-  line = (char*) malloc(size);
-  tar = (char*) malloc(size);
-  if (line == NULL || tar == NULL) {
+  t_line = (char*) malloc(t_size);
+  t_tar = (char*) malloc(t_size);
+  if (t_line == NULL || t_tar == NULL) {
     puts("err: failed to allocate memory");
     term(1);
   }
@@ -52,10 +52,10 @@ int main(void)
   puts(" 6 - all fingers + numbers + special characters");
   puts(" 7 - all characters");
 
-  getline(tmp, LIM);
+  getline(line, MAXLINE);
   puts("\npress 'enter' to exit\n");
 
-  mode = atoi(tmp);
+  mode = atoi(line);
   if (mode < 0 || mode > 7)
     mode = 7;
 

@@ -6,9 +6,9 @@
 #ifndef TRAINER_H
 #define TRAINER_H
 
-extern size_t size;
-extern char *line;
-extern char *tar;
+extern size_t t_size;
+extern char *t_line;
+extern char *t_tar;
 
 void run(int mode);
 

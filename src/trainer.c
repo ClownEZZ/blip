@@ -24,9 +24,9 @@ static char *keys[] = {
 static size_t totalc;
 static size_t errc;
 
-size_t size;
-char *line;
-char *tar;
+size_t t_size;
+char *t_line;
+char *t_tar;
 
 static void gentar(int m)
 {
@@ -34,21 +34,21 @@ static void gentar(int m)
 
   lim = strlen(keys[m]);
 
-  for (i = 0; i < size - 1; i++)
-    tar[i] = keys[m][rand() % lim];
-  tar[i] = '\0';
+  for (i = 0; i < t_size - 1; i++)
+    t_tar[i] = keys[m][rand() % lim];
+  t_tar[i] = '\0';
 }
 
 static void processing(void)
 {
-  char log[size];
+  char log[t_size];
   flag_t ok;
   size_t i;
 
   ok = YES;
 
-  for (i = 0; i < size - 1; i++) {
-    if (line[i] == tar[i]) {
+  for (i = 0; i < t_size - 1; i++) {
+    if (t_line[i] == t_tar[i]) {
       log[i] = ' ';
     }
     else {
@@ -84,9 +84,9 @@ void run(int m)
 end_proc:
 
     gentar(m);
-    printf("%s\n", tar);
+    printf("%s\n", t_tar);
     beg = GetTickCount64();
-  } while ((i = getline(line, size)) > 0);
+  } while ((i = getline(t_line, t_size)) > 0);
 
   printf("total entered:    %lld\n"
          "errors were made: %lld\n",

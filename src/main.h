@@ -6,11 +6,9 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-#include <stdio.h> /* for EOF */
-
 #define noreturn _Noreturn void
 
-typedef int flag_t;
+typedef char flag_t;
 #define YES 1
 #define NO 0
 

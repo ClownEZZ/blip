@@ -5,6 +5,7 @@
 
 #include <stdio.h>
 #include <ctype.h>
+
 #include "main.h"
 
 int getline(char *line, int lim)

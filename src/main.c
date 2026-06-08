@@ -28,6 +28,9 @@ char *line;
 char *tar;
 int mode;
 
+size_t totalc = 0;
+size_t errc = 0;
+
 noreturn term(int num)
 {
   free(line);
@@ -49,6 +52,7 @@ void init(void)
   size = atoi(tmp);
   if (size < 1 || size > 1000)
     size = 100;
+  size++; /* for '\0' */
 
   line = (char*) malloc(size);
   tar = (char*) malloc(size);
@@ -101,6 +105,7 @@ void processing(void)
     else {
       log[i] = '^';
       ok = 0;
+      errc++;
     }
   }
   log[i] = '\0';
@@ -121,15 +126,21 @@ int main(void)
   do {
     end = GetTickCount64();
     intime = (double) (end - beg) / 1000.0f;
+    totalc += i;
     processing();
-    printf("time:\t%.3f\n", intime);
-    printf("cpm:\t%.3f\n", i * 60 / intime);
+    printf("time: %.3f\n", intime);
+    printf("cpm:  %.3f\n", i * 60 / intime);
+    putchar('\n');
 end_proc:
 
     gentar();
     printf("%s\n", tar);
     beg = GetTickCount64();
   } while ((i = getline(line, size)) > 0);
+
+  printf("total entered:    %d\n"
+         "errors were made: %d\n",
+  totalc, errc);
 
   term(0);
 }

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 ClownEZZ
+ * Licensed under the zlib License (see the LICENSE file)
+ */
+
 #ifndef UTIL_H
 #define UTIL_H
 

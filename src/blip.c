@@ -8,6 +8,8 @@
 #include <time.h>
 #include <string.h>
 
+#include "util.h"
+
 #define noreturn _Noreturn void
 
 char *keys[] = {
@@ -31,21 +33,6 @@ noreturn term(int num)
   free(line);
   free(tar);
   exit(num);
-}
-
-int getline(char *line, int lim)
-{
-  int i, c;
-
-  i = 0;
-
-  printf("# ");
-  while ((c = getchar()) != EOF && c != '\n')
-    if (i < lim - 1)
-      line[i++] = c;
-  line[i] = '\0';
-
-  return i;
 }
 
 void init(void)

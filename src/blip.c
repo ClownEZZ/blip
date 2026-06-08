@@ -92,7 +92,6 @@ void processing(void)
 
   ok = 1;
 
-  printf("> ");
   for (i = 0; i < size - 1; i++) {
     if (line[i] == tar[i]) {
       log[i] = ' ';
@@ -114,15 +113,14 @@ int main(void)
 {
   init();
 
-  gentar();
-  printf("> %s\n", tar);
-  while (getline(line, size) > 0) {
+  goto end_proc;
+  do {
     processing();
+end_proc:
 
-    putchar('\n');
     gentar();
-    printf("> %s\n", tar);
-  }
+    printf("%s\n", tar);
+  } while (getline(line, size) > 0);
 
   term(0);
 }

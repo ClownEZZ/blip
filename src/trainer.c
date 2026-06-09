@@ -21,8 +21,9 @@ static char *keys[] = {
   "`~1!qQaAzZ2@wWsSxX3#eEdDcC4$rRfFvV5%tTgGbB6^yYhHnN7&uUjJmM8*iIkK,<9(oOlL.>0)pP;:/?-_[{'\"=+]}\\|"
 };
 
-static size_t totalc;
-static size_t errc;
+size_t totalc;
+size_t errc;
+double last_cpm;
 
 size_t t_size;
 char *t_line;
@@ -79,7 +80,7 @@ void run(int m)
     totalc += i;
     processing();
     printf("time: %.3f\n", intime);
-    printf("cpm:  %.3f\n", i * 60 / intime);
+    printf("cpm:  %.3f\n", last_cpm = i * 60 / intime);
     putchar('\n');
 end_proc:
 

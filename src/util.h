@@ -6,8 +6,8 @@
 #ifndef UTIL_H
 #define UTIL_H
 
-int getline(char *, int);
-int parser(FILE *stream, char *name, int, char *val, int);
+int getline(char *s, int lim);
+int parser(FILE *stream, char *name, char *val, int lim);
 void writer(FILE *stream, char *name, char *val);
 
 #endif

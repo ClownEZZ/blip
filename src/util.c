@@ -21,14 +21,14 @@ int getline(char *line, int lim)
   return i;
 }
 
-int parser(FILE *stream, char *name, int nlim, char *val, int vlim)
+int parser(FILE *stream, char *name, char *val, int lim)
 {
   int i, c, res;
 
   res = OK;
   i = 0;
   while ((c = getc(stream)) != EOF && c != '=') {
-    if (i < nlim - 1)
+    if (i < lim - 1)
       name[i++] = c;
     else
       res = ERR;
@@ -36,7 +36,7 @@ int parser(FILE *stream, char *name, int nlim, char *val, int vlim)
   name[i] = '\0';
   i = 0;
   while ((c = getc(stream)) != EOF && !isspace(c)) {
-    if (i < vlim - 1)
+    if (i < lim - 1)
       val[i++] = c;
     else
       res = ERR;

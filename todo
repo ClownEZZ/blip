@@ -6,9 +6,6 @@
   output logo
   t_line len
   record logs
-* add blip.log:
-  last time
-  last cmp
 * no-hint mode:
   letters entered by the user
   are replaced by the '_' symbol

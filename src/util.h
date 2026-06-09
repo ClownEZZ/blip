@@ -8,5 +8,6 @@
 
 int getline(char *, int);
 int parser(FILE *stream, char *name, int, char *val, int);
+void writer(FILE *stream, char *name, char *val);
 
 #endif

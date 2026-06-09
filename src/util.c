@@ -47,3 +47,13 @@ int parser(FILE *stream, char *name, int nlim, char *val, int vlim)
     return EOF;
   return res;
 }
+
+void writer(FILE *stream, char *name, char *val)
+{
+  while (*name)
+    putc(*name++, stream);
+  putc('=', stream);
+  while (*val)
+    putc(*val++, stream);
+  putc('\n', stream);
+}

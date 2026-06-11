@@ -12,6 +12,7 @@
 #include "util.h"
 #include "trainer.h"
 
+#define CLEN 2  /* character + '\0' */
 #define LINELEN 100
 
 static void log_write(void)
@@ -72,42 +73,12 @@ static flag_t log_read(void)
   return OK;
 }
 
-static noreturn term(int num)
-{
-  free(t_line);
-  free(t_tar);
-  exit(num);
-}
+void help(void) {}
 
-int main(void)
+void train(void)
 {
-  char line[LINELEN];
+  char c[CLEN];
   int mode;
-
-  srand(time(NULL));
-
-  if (!log_read()) {
-    puts("last training session:");
-    printf("total entered %lld\n", totalc);
-    printf("error         %lld\n", errc);
-    printf("cpm           %.3f\n", last_cpm);
-  }
-
-  puts("length of the generated string");
-  getline(line, LINELEN);
-  putchar('\n');
-
-  t_size = atoi(line);
-  if (t_size < 1 || t_size > 1000)
-    t_size = 100;
-  t_size++; /* for '\0' */
-
-  t_line = (char*) malloc(t_size);
-  t_tar = (char*) malloc(t_size);
-  if (t_line == NULL || t_tar == NULL) {
-    puts("err: failed to allocate memory");
-    term(ERR);
-  }
 
   puts("enter mode number:");
   puts(" 0 - index fingers");
@@ -119,15 +90,80 @@ int main(void)
   puts(" 6 - all fingers + numbers + special characters");
   puts(" 7 - all characters");
 
-  getline(line, LINELEN);
-  puts("\npress 'enter' to exit\n");
-
-  mode = atoi(line);
+  getline(c, CLEN);
+  mode = atoi(c);
   if (mode < 0 || mode > 7)
     mode = 7;
 
+  puts("\npress 'enter' to end the workout\n");
+
   run(mode);
   log_write();
+}
+
+void settings(void) {}
+
+void putlog(void)
+{
+  if (!log_read()) {
+    puts("last training session:");
+    printf("total entered %lld\n", totalc);
+    printf("error         %lld\n", errc);
+    printf("cpm           %.3f\n", last_cpm);
+  }
+}
+
+void menu(void)
+{
+  puts("(h)elp");
+  puts("(l)ast session");
+  puts("(m)enu");
+  puts("(q)uit");
+  puts("(s)ettings");
+  puts("(t)rain");
+}
+
+static noreturn term(int num)
+{
+  free(t_line);
+  free(t_tar);
+  exit(num);
+}
+
+int main(void)
+{
+  char c[CLEN];
+
+  t_size = 15;
+  if (t_size < 1 || t_size > 1000)
+    t_size = 100;
+  t_size++; /* for '\0' */
+
+  t_line = (char*) malloc(t_size);
+  t_tar = (char*) malloc(t_size);
+  if (t_line == NULL || t_tar == NULL) {
+    puts("err: failed to allocate memory");
+    term(ERR);
+  }
+  srand(time(NULL));
+
+  menu();
+
+  for (;;) {
+    printf("# ");
+    getline(c, CLEN);
+
+    switch (*c) {
+      case 'q': goto exit;
+      case 'h': help();     break;
+      case 'l': putlog();   break;
+      case 'm': menu();     break;
+      case 's': settings(); break;
+      case 't': train();    break;
+      default: puts("denied");
+    }
+  }
+exit:
 
   term(OK);
 }

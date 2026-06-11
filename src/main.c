@@ -21,7 +21,7 @@ static void log_write(void)
   char val[LINELEN];
 
   if (flog == NULL) {
-    puts("err: failed to open file 'blip.log'");
+    puts("[err] failed to open file 'blip.log'");
     return;
   }
 
@@ -43,7 +43,7 @@ static flag_t log_read(void)
   flag_t f;
 
   if (flog == NULL) {
-    puts("err: file 'blip.log' not found");
+    puts("[err] file 'blip.log' not found");
     return ERR;
   }
 
@@ -60,10 +60,10 @@ static flag_t log_read(void)
       else if (!strcmp(name, "error"))
         errc = atoi(val);
       else
-        printf("err: '%s=%s' what is this?\n", name, val);
+        printf("[err] '%s=%s' what is this?\n", name, val);
     }
     else {
-      printf("err: incorrect recording format\n"
+      printf("[err] incorrect recording format\n"
              "%s=%s\n",
       name, val);
     }
@@ -73,9 +73,9 @@ static flag_t log_read(void)
   return OK;
 }
 
-void help(void) {}
+static void help(void) {}
 
-void train(void)
+static void train(void)
 {
   char c[CLEN];
   int mode;
@@ -101,9 +101,9 @@ void train(void)
   log_write();
 }
 
-void settings(void) {}
+static void settings(void) {}
 
-void putlog(void)
+static void putlog(void)
 {
   if (!log_read()) {
     puts("last training session:");
@@ -113,7 +113,7 @@ void putlog(void)
   }
 }
 
-void menu(void)
+static void menu(void)
 {
   puts("(h)elp");
   puts("(l)ast session");
@@ -142,7 +142,7 @@ int main(void)
   t_line = (char*) malloc(t_size);
   t_tar = (char*) malloc(t_size);
   if (t_line == NULL || t_tar == NULL) {
-    puts("err: failed to allocate memory");
+    puts("[err] failed to allocate memory");
     term(ERR);
   }
   srand(time(NULL));
@@ -160,7 +160,7 @@ int main(void)
       case 'm': menu();     break;
       case 's': settings(); break;
       case 't': train();    break;
-      default: puts("denied");
+      default: puts("[err] denied");
     }
   }
 exit:

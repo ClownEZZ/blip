@@ -13,7 +13,8 @@
 #include "file.h"
 #include "trainer.h"
 
-flag_t logo;
+flag_t flogo;
+flag_t flog;
 
 static noreturn term(int n)
 {
@@ -65,7 +66,8 @@ static void train(void)
   puts("\npress 'enter' to end the workout\n");
 
   run(m);
-  log_write();
+  if (flog)
+    log_write();
 }
 
 static void settings(void)
@@ -75,7 +77,8 @@ static void settings(void)
   puts("\npress 'q' to exit");
   puts("enter the variable name to change its value");
   printf("line_len=%lld\n", exersize);
-  printf("logo=%d\n", logo);
+  printf("print_logo=%d\n", flogo);
+  printf("write_log=%d\n", flog);
 
   for (;;) {
     printf("settings# ");
@@ -89,10 +92,15 @@ static void settings(void)
       getline(line, LINELEN);
       exersize = atoi(line);
     }
-    else if (!strcmp(line, "logo")) {
+    else if (!strcmp(line, "print_logo")) {
       printf("enter value: ");
       getline(line, LINELEN);
-      logo = atoi(line);
+      flogo = atoi(line);
+    }
+    else if (!strcmp(line, "write_log")) {
+      printf("enter value: ");
+      getline(line, LINELEN);
+      flog = atoi(line);
     }
     else
       puts("[err] unknown variable");
@@ -108,7 +116,7 @@ static void putlog(void)
   if (!log_read()) {
     puts("last training session:");
     printf("total entered %lld\n", total);
-    printf("error         %lld\n", errors);
+    printf("errors        %lld\n", errors);
     printf("cpm           %.3f\n", last_cpm);
   }
 }
@@ -129,7 +137,7 @@ int main(void)
   srand(time(NULL));
   init();
 
-  if (logo) {
+  if (flogo) {
     puts("______ _     ___________ ");
     puts("| ___ \\ |   |_   _| ___ \\");
     puts("| |_/ / |     | | | |_/ /");

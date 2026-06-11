@@ -38,8 +38,10 @@ flag_t log_read(void)
   char val[LINELEN];
   flag_t rp;  /* result parser */
 
-  if (flog == NULL)
+  if (flog == NULL) {
+    puts("[err] file 'blip.log' not found");
     return ERR;
+  }
 
   last_cpm = 0;
   total = 0;
@@ -79,8 +81,10 @@ void conf_write(void)
 
   sprintf(val, "%lld", exersize);
   writer(fconf, "line_len", val);
-  sprintf(val, "%d", logo);
-  writer(fconf, "logo", val);
+  sprintf(val, "%d", flogo);
+  writer(fconf, "print_logo", val);
+  sprintf(val, "%d", flog);
+  writer(fconf, "write_log", val);
 
   fclose(fconf);
 }
@@ -93,7 +97,8 @@ flag_t conf_read(void)
   flag_t rp;  /* result parser */
 
   exersize = 16;
-  logo = 1;
+  flogo = 1;
+  flog = 0;
 
   if (fconf == NULL)
     return ERR;
@@ -102,8 +107,10 @@ flag_t conf_read(void)
     if (!rp) {
       if (!strcmp(name, "line_len"))
         exersize = atoi(val);
-      else if (!strcmp(name, "logo"))
-        logo = atoi(val);
+      else if (!strcmp(name, "print_logo"))
+        flogo = atoi(val);
+      else if (!strcmp(name, "write_log"))
+        flog = atoi(val);
       else
         printf("[err] '%s=%s' what is this?\n", name, val);
     }

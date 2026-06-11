@@ -8,7 +8,8 @@
 
 typedef char flag_t;
 
-extern flag_t logo;
+extern flag_t flogo;
+extern flag_t flog;
 
 #define noreturn _Noreturn void
 #define CLEN     2  /* character + '\0' */

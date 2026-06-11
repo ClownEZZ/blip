@@ -42,8 +42,6 @@ static void init(void)
   exercise = tmpcise;
 }
 
-static void help(void) {}
-
 static void train(void)
 {
   char c[CLEN];
@@ -112,7 +110,6 @@ static void putlog(void)
 
 static void menu(void)
 {
-  puts("(h)elp");
   puts("(l)ast session");
   puts("(m)enu");
   puts("(q)uit");
@@ -134,7 +131,6 @@ int main(void)
 
     switch (*c) {
       case 'q': goto exit;
-      case 'h': help();     break;
       case 'l': putlog();   break;
       case 'm': menu();     break;
       case 's': settings(); break;

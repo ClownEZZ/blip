@@ -6,14 +6,13 @@
 #ifndef TRAINER_H
 #define TRAINER_H
 
-extern size_t totalc;
-extern size_t errc;
+extern size_t total;
+extern size_t errors;
 extern double last_cpm;
+extern size_t exersize;
+extern char  *exerline;
+extern char  *exercise;
 
-extern size_t t_size;
-extern char *t_line;
-extern char *t_tar;
+void run(size_t mode);
 
-void run(int mode);
-
-#endif /* TRAINER_H */
+#endif

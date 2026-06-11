@@ -21,41 +21,40 @@ static char *keys[] = {
   "`~1!qQaAzZ2@wWsSxX3#eEdDcC4$rRfFvV5%tTgGbB6^yYhHnN7&uUjJmM8*iIkK,<9(oOlL.>0)pP;:/?-_[{'\"=+]}\\|"
 };
 
-size_t totalc;
-size_t errc;
+size_t total;
+size_t errors;
 double last_cpm;
+size_t exersize;
+char  *exerline;
+char  *exercise;
 
-size_t t_size;
-char *t_line;
-char *t_tar;
-
-static void gentar(int m)
+static void gentar(size_t m)
 {
   size_t i, lim;
 
   lim = strlen(keys[m]);
 
-  for (i = 0; i < t_size - 1; i++)
-    t_tar[i] = keys[m][rand() % lim];
-  t_tar[i] = '\0';
+  for (i = 0; i < exersize - 1; i++)
+    exercise[i] = keys[m][rand() % lim];
+  exercise[i] = '\0';
 }
 
 static void processing(void)
 {
-  char log[t_size];
+  char log[exersize];
   flag_t ok;
   size_t i;
 
   ok = YES;
 
-  for (i = 0; i < t_size - 1; i++) {
-    if (t_line[i] == t_tar[i]) {
+  for (i = 0; i < exersize - 1; i++) {
+    if (exerline[i] == exercise[i]) {
       log[i] = ' ';
     }
     else {
       log[i] = '^';
       ok = NO;
-      errc++;
+      errors++;
     }
   }
   log[i] = '\0';
@@ -64,32 +63,32 @@ static void processing(void)
     puts(log);
 }
 
-void run(int m)
+void run(size_t m)
 {
   ULONGLONG beg, end;
-  double intime;
+  double it;  /* input time */
   size_t i;
 
-  totalc = 0;
-  errc = 0;
+  total = 0;
+  errors = 0;
 
   goto end_proc;
   do {
     end = GetTickCount64();
-    intime = (double) (end - beg) / 1000.0f;
-    totalc += i;
+    it = (double) (end - beg) / 1000.0f;
+    total += i;
     processing();
-    printf("time: %.3f\n", intime);
-    printf("cpm:  %.3f\n", last_cpm = i * 60 / intime);
+    printf("time: %.3f\n", it);
+    printf("cpm:  %.3f\n", last_cpm = i * 60 / it);
     putchar('\n');
 end_proc:
 
     gentar(m);
-    printf("%s\n", t_tar);
+    printf("%s\n", exercise);
     beg = GetTickCount64();
-  } while ((i = getline(t_line, t_size)) > 0);
+  } while ((i = getline(exerline, exersize)) > 0);
 
   printf("total entered:    %lld\n"
          "errors were made: %lld\n",
-  totalc, errc);
+  total, errors);
 }

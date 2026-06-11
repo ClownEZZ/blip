@@ -6,13 +6,14 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-#define noreturn _Noreturn void
-
 typedef char flag_t;
-#define YES 1
-#define NO 0
 
-#define OK 0
-#define ERR 1
+#define noreturn _Noreturn void
+#define CLEN     2  /* character + '\0' */
+#define LINELEN  100
+#define YES      1
+#define NO       0
+#define OK       0
+#define ERR      1
 
 #endif

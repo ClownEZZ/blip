@@ -17,7 +17,7 @@ void log_write(void)
   char val[LINELEN];
 
   if (flog == NULL) {
-    puts("[err] failed to open file 'blip.log'");
+    puts("[err] failed to open 'blip.log'");
     return;
   }
 
@@ -38,10 +38,8 @@ flag_t log_read(void)
   char val[LINELEN];
   flag_t rp;  /* result parser */
 
-  if (flog == NULL) {
-    puts("[err] file 'blip.log' not found");
+  if (flog == NULL)
     return ERR;
-  }
 
   last_cpm = 0;
   total = 0;
@@ -75,7 +73,7 @@ void conf_write(void)
   char val[LINELEN];
 
   if (fconf == NULL) {
-    puts("[err] failed to open file 'blip.conf'");
+    puts("[err] failed to open 'blip.conf'");
     return;
   }
 
@@ -92,10 +90,8 @@ flag_t conf_read(void)
   char val[LINELEN];
   flag_t rp;  /* result parser */
 
-  if (fconf == NULL) {
-    puts("[err] file 'blip.conf' not found");
+  if (fconf == NULL)
     return ERR;
-  }
 
   exersize = 0;
 

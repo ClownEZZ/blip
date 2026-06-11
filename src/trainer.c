@@ -91,4 +91,5 @@ end_proc:
   printf("total entered:    %lld\n"
          "errors were made: %lld\n",
   total, errors);
+  putchar('\n');
 }

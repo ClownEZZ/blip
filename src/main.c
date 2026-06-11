@@ -35,7 +35,7 @@ static void init(void)
   tmpline = (char*) realloc(exerline, exersize);
   tmpcise = (char*) realloc(exercise, exersize);
   if (tmpline == NULL || tmpcise == NULL) {
-    puts("[err] failed to allocate memory");
+    puts("[fatal] failed to allocate memory");
     term(ERR);
   }
   exerline = tmpline;
@@ -49,7 +49,7 @@ static void train(void)
   char c[CLEN];
   size_t m;
 
-  puts("enter mode number:");
+  puts("\nenter mode number:");
   puts(" 0 - index fingers");
   puts(" 1 - middle fingers");
   puts(" 2 - ring fingers");
@@ -59,6 +59,7 @@ static void train(void)
   puts(" 6 - all fingers + numbers + special characters");
   puts(" 7 - all characters");
 
+  printf("train# ");
   getline(c, CLEN);
   m = atoi(c);
   if (m > 7)
@@ -74,13 +75,12 @@ static void settings(void)
 {
   char line[LINELEN];
 
-  puts("\nenter 'q' to exit\n");
-
-  puts("blip.conf:");
+  puts("\npress 'q' to exit");
+  puts("enter the variable name to change its value");
   printf("line_len=%lld\n", exersize);
 
   for (;;) {
-    printf("# ");
+    printf("settings# ");
     getline(line, LINELEN);
 
     if (*line == 'q') {
@@ -94,6 +94,7 @@ static void settings(void)
     else
       puts("[err] unknown variable");
   }
+  putchar('\n');
 
   conf_write();
   init();
@@ -128,7 +129,7 @@ int main(void)
   menu();
 
   for (;;) {
-    printf("# ");
+    printf("menu# ");
     getline(c, CLEN);
 
     switch (*c) {

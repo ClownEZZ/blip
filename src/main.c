@@ -5,12 +5,42 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 #include "main.h"
 #include "util.h"
 #include "file.h"
 #include "trainer.h"
+
+static noreturn term(int n)
+{
+  free(exerline);
+  free(exercise);
+  exit(n);
+}
+
+static void init(void)
+{
+  char *tmpline, *tmpcise;
+
+  if (!conf_read()) {
+    if (exersize == 0 || exersize > 1000)
+      exersize = 16;
+  }
+  else {
+    exersize = 16;
+  }
+
+  tmpline = (char*) realloc(exerline, exersize);
+  tmpcise = (char*) realloc(exercise, exersize);
+  if (tmpline == NULL || tmpcise == NULL) {
+    puts("[err] failed to allocate memory");
+    term(ERR);
+  }
+  exerline = tmpline;
+  exercise = tmpcise;
+}
 
 static void help(void) {}
 
@@ -40,7 +70,34 @@ static void train(void)
   log_write();
 }
 
-static void settings(void) {}
+static void settings(void)
+{
+  char line[LINELEN];
+
+  puts("\nenter 'q' to exit\n");
+
+  puts("blip.conf:");
+  printf("line_len=%lld\n", exersize);
+
+  for (;;) {
+    printf("# ");
+    getline(line, LINELEN);
+
+    if (*line == 'q') {
+      break;
+    }
+    else if (!strcmp(line, "line_len")) {
+      printf("enter value: ");
+      getline(line, LINELEN);
+      exersize = atoi(line);
+    }
+    else
+      puts("[err] unknown variable");
+  }
+
+  conf_write();
+  init();
+}
 
 static void putlog(void)
 {
@@ -62,30 +119,12 @@ static void menu(void)
   puts("(t)rain");
 }
 
-static noreturn term(int n)
-{
-  free(exerline);
-  free(exercise);
-  exit(n);
-}
-
 int main(void)
 {
   char c[CLEN];
 
-  exersize = 15;
-  if (exersize < 1 || exersize > 1000)
-    exersize = 100;
-  exersize++; /* for '\0' */
-
-  exerline = (char*) malloc(exersize);
-  exercise = (char*) malloc(exersize);
-  if (exerline == NULL || exercise == NULL) {
-    puts("[err] failed to allocate memory");
-    term(ERR);
-  }
   srand(time(NULL));
-
+  init();
   menu();
 
   for (;;) {

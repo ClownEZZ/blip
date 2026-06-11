@@ -1,7 +1,3 @@
-* add blip.conf:
-  output logo
-  t_line len
-  record logs
 * no-hint mode:
   letters entered by the user
   are replaced by the '_' symbol

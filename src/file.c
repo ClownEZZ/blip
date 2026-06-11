@@ -71,7 +71,7 @@ flag_t log_read(void)
 
 void conf_write(void)
 {
-  FILE *fconf = fopen("blip.conf");
+  FILE *fconf = fopen("blip.conf", "w");
   char val[LINELEN];
 
   if (fconf == NULL) {
@@ -87,12 +87,12 @@ void conf_write(void)
 
 flag_t conf_read(void)
 {
-  FILE *flog = fopen("blip.conf", "r");
+  FILE *fconf = fopen("blip.conf", "r");
   char name[LINELEN];
   char val[LINELEN];
   flag_t rp;  /* result parser */
 
-  if (flog == NULL) {
+  if (fconf == NULL) {
     puts("[err] file 'blip.conf' not found");
     return ERR;
   }

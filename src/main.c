@@ -26,13 +26,10 @@ static void init(void)
 {
   char *tmpline, *tmpcise;
 
-  if (!conf_read()) {
-    if (exersize == 0 || exersize > 1000)
-      exersize = 16;
-  }
-  else {
+  conf_read();
+
+  if (exersize == 0 || exersize > 1000)
     exersize = 16;
-  }
 
   tmpline = (char*) realloc(exerline, exersize);
   tmpcise = (char*) realloc(exercise, exersize);
@@ -78,6 +75,7 @@ static void settings(void)
   puts("\npress 'q' to exit");
   puts("enter the variable name to change its value");
   printf("line_len=%lld\n", exersize);
+  printf("logo=%d\n", logo);
 
   for (;;) {
     printf("settings# ");
@@ -90,6 +88,11 @@ static void settings(void)
       printf("enter value: ");
       getline(line, LINELEN);
       exersize = atoi(line);
+    }
+    else if (!strcmp(line, "logo")) {
+      printf("enter value: ");
+      getline(line, LINELEN);
+      logo = atoi(line);
     }
     else
       puts("[err] unknown variable");
@@ -126,7 +129,6 @@ int main(void)
   srand(time(NULL));
   init();
 
-  logo = YES;
   if (logo) {
     puts("______ _     ___________ ");
     puts("| ___ \\ |   |_   _| ___ \\");

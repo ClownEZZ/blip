@@ -79,6 +79,8 @@ void conf_write(void)
 
   sprintf(val, "%lld", exersize);
   writer(fconf, "line_len", val);
+  sprintf(val, "%d", logo);
+  writer(fconf, "logo", val);
 
   fclose(fconf);
 }
@@ -90,15 +92,18 @@ flag_t conf_read(void)
   char val[LINELEN];
   flag_t rp;  /* result parser */
 
+  exersize = 16;
+  logo = 1;
+
   if (fconf == NULL)
     return ERR;
-
-  exersize = 0;
 
   while ((rp = parser(fconf, name, val, LINELEN)) != EOF) {
     if (!rp) {
       if (!strcmp(name, "line_len"))
         exersize = atoi(val);
+      else if (!strcmp(name, "logo"))
+        logo = atoi(val);
       else
         printf("[err] '%s=%s' what is this?\n", name, val);
     }

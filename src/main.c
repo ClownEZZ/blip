@@ -13,6 +13,8 @@
 #include "file.h"
 #include "trainer.h"
 
+flag_t logo;
+
 static noreturn term(int n)
 {
   free(exerline);
@@ -123,6 +125,18 @@ int main(void)
 
   srand(time(NULL));
   init();
+
+  logo = YES;
+  if (logo) {
+    puts("______ _     ___________ ");
+    puts("| ___ \\ |   |_   _| ___ \\");
+    puts("| |_/ / |     | | | |_/ /");
+    puts("| ___ \\ |     | | |  __/ ");
+    puts("| |_/ / |_____| |_| |    ");
+    puts("\\____/\\_____/\\___/\\_|    ");
+    puts("by ClownEZZ\n");
+  }
+
   menu();
 
   for (;;) {

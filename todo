@@ -1,3 +1,9 @@
+* added hash table/config extensibility
+* port to linux?
+* workout designer
+* skip first blank characters
+* add record entry (taking into account)
+* change TUI?
 * no-hint mode:
   letters entered by the user
   are replaced by the '_' symbol
